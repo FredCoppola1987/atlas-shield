@@ -1,21 +1,32 @@
 <!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
-<meta name="description" content="Analyse gratuitement un lien, SMS ou message suspect dans ton navigateur. ATLAS SHIELD par FR3D."><title>ATLAS SHIELD par FR3D • Vérifier un lien ou un message</title>
-<style>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'wasm-unsafe-eval' https://cdn.jsdelivr.net; connect-src https://cdn.jsdelivr.net; worker-src blob:; frame-src 'self' blob:; img-src blob: data:; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<meta name="description" content="Analyse gratuitement un lien, SMS ou message suspect dans ton navigateur. ATLAS SHIELD par FR3D."><title>ATLAS SHIELD par FR3D • Vérifier un message, une capture ou un QR code</title>
+<meta name="referrer" content="no-referrer"><style>
 *{box-sizing:border-box}body{margin:auto;padding:24px 18px 48px;max-width:780px;background:radial-gradient(ellipse at 80% 0,#103244,transparent 58%),#08111e;color:#eff7ff;font:16px/1.5 system-ui,sans-serif;min-height:100vh}
 header,nav{display:flex;align-items:center;gap:12px}header{font-weight:800;letter-spacing:2px;font-size:14px}b,summary,small{color:#5be6ca}small{margin-left:auto;letter-spacing:1px;font-size:11px}h1{font-size:clamp(28px,5vw,41px);letter-spacing:-1.3px;line-height:1.12;margin:38px 0 12px}p,footer{color:#aec2d5;margin:8px 0 20px}section,article,details{background:#101f31;border:1px solid #293d51;border-radius:20px;padding:clamp(16px,4vw,27px);margin-top:16px}
 label{font-weight:600;font-size:14px}textarea,input,button{font:inherit;border:1px solid #395269;border-radius:11px;color:inherit;background:#091523;padding:13px;width:100%;margin:7px 0 15px}textarea{resize:vertical;min-height:122px}button,summary{cursor:pointer;font-weight:650}button{margin:0;width:auto}button:first-child{background:#60ebcc;color:#081d27;border-color:transparent;flex:1}button:hover{filter:brightness(1.13)}button:focus-visible,input:focus,textarea:focus{outline:2px solid #72bcff}nav+button{background:none;color:#a8c9ec;border:none;padding:14px 0 0;font-size:14px}article{border-left:5px solid var(--tone);overflow-wrap:anywhere}h2{font-size:21px;color:var(--tone);margin:0}ul{padding-left:20px}li{margin:9px 0}article p,details p{margin-bottom:0}footer{font-size:14px;margin-top:22px}span{font-size:14px;color:#a5bdd6}summary{font-size:15px}
-@media(max-width:440px){header{letter-spacing:1px;gap:8px}small{font-size:10px}section{padding:14px}nav{gap:8px}button{padding:12px}body{padding:20px 14px}} </style>
-<header><svg width="35" height="40" viewBox="0 0 36 40" fill="none" stroke="#60ebcc" stroke-width="2.6"><path d="M18 2 33 8V19Q32 31 18 38Q4 31 3 19V8Z"/><path d="m10 25 8-15 8 15m-12-5h8"/></svg><div>ATLAS <b>SHIELD</b></div><small>PAR FR3D</small></header>
-<h1>Un doute avant de cliquer ?</h1><p>Vérifie un lien, un SMS ou une offre de partenariat. Le texte collé est analysé dans ton navigateur, sans être transmis par l’outil.</p>
-<noscript>Analyse indisponible dans cet aperçu. Ouvre le fichier avec un navigateur compatible JavaScript.</noscript>
-<section><label for="msg">Message ou adresse à vérifier</label><textarea id="msg" autocomplete="off" spellcheck="false" placeholder="Colle le texte ici, sans mot de passe, code ni donnée privée."></textarea>
-<label for="domain">Domaine attendu <span>· facultatif</span></label><input id="domain" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="Ex. tiktok.com">
-<nav><button id="run">Analyser</button><button id="clear">Effacer</button></nav><button id="demo">Essayer un faux SMS →</button></section>
-<article hidden id="report" tabindex="-1" aria-live="polite"><h2></h2><ul></ul><p></p></article>
-<details><summary>Comment vérifier l’expéditeur ?</summary><p>Ouvre toi-même l’application habituelle ou appelle un numéro déjà connu. Pour une collaboration, confirme le brief avec la marque avant de lancer un fichier. Saisis un domaine obtenu indépendamment du message. Le contrôle accepte aussi ses sous-domaines.</p></details>
-<details><summary>Sur Android</summary><p>Dans le Play Store, touche ton profil puis Play Protect pour vérifier tes applications. ATLAS analyse uniquement le texte que tu colles ici. Il ne lit ni tes SMS ni tes notifications.</p></details>
-<footer>ATLAS SHIELD par FR3D · 1.0 · Analyse par règles. Aucun historique créé par l’outil. Les sites, redirections, pièces jointes et identités ne sont pas vérifiés. Un résultat sans alerte peut masquer une fraude.</footer>
+@media(max-width:440px){header{letter-spacing:1px;gap:8px}small{font-size:10px}section{padding:14px}nav{gap:8px}button{padding:12px}body{padding:20px 14px}} h1{margin-top:22px}section{margin-top:10px}textarea{min-height:110px;margin-bottom:6px}nav button,nav button:first-child{flex:1;background:#133947;border:1px solid #347165;color:#91f5df;padding:11px 5px}button{min-height:44px}.line{display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap}.link{border:0;background:transparent;color:#aad5ff;font-size:14px;padding:4px 0}.primary{background:#61e8ce;color:#051d26;border:none;width:100%}#advanced{background:none;border:none;padding:0;margin:0 0 15px}#advanced summary{font-weight:500;color:#bcd3ec}#status{color:#98ddff;font-size:14px;margin:9px 0;overflow-wrap:anywhere}#status:empty{margin:0}#panel.over{outline:3px dashed #61e8ce}#box{display:flex;gap:12px;margin:10px 0;align-items:center}#preview{max-width:90px;max-height:92px;border-radius:6px}[hidden]{display:none!important}#hosts{display:grid;gap:6px}code{background:#081627;padding:8px 10px;border-radius:8px;font-size:15px;overflow-wrap:anywhere}#demos{display:flex;justify-content:center;gap:16px;flex-wrap:wrap}#imageNote{font-size:14px;color:#ffd595}#report p{margin:12px 0}article{outline:none}small{font-size:14px}header small{font-size:11px}button svg{width:19px;height:19px;vertical-align:-4px;margin-right:5px;fill:none;stroke:currentColor;stroke-width:1.8}@media(max-width:440px){nav button{font-size:14px}header small{font-size:10px}section{padding:13px}} </style>
+<main><header><svg width="35" height="40" viewBox="0 0 36 40" fill="none" stroke="#60ebcc" stroke-width="2.6"><path d="M18 2 33 8V19Q32 31 18 38Q4 31 3 19V8Z"/><path d="m10 25 8-15 8 15m-12-5h8"/></svg><div>ATLAS <b>SHIELD</b></div><small>PAR FR3D</small></header>
+<h1>Un doute avant de cliquer ?</h1><p>Colle un message ou ajoute une capture. L’analyse se fait sur ton appareil, sans ouvrir les liens.</p>
+<noscript>Active JavaScript dans ton navigateur pour utiliser l’analyseur.</noscript>
+<section id="panel"><nav aria-label="Importer et analyser">
+<button id="paste"><svg viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="16" rx="2"/><rect x="9" y="2" width="6" height="5" rx="1"/><path d="M9 12h6m-6 4h5"/></svg>Coller</button>
+<button id="photo"><svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="18" rx="3"/><circle cx="8" cy="9" r="2"/><path d="m3 18 5-4 3 3 5-6 6 6"/></svg>Image / QR</button></nav>
+<input type="file" id="file" accept="image/png,image/jpeg,image/webp,image/bmp" hidden>
+<div id="box" hidden><canvas id="preview"></canvas><small>Vérifie le texte extrait, surtout les points et les lettres des adresses.</small></div>
+<div class="line"><label for="msg">Message ou lien</label><button id="clear" class="link">× Tout effacer</button></div>
+<textarea id="msg" rows="4" autocomplete="off" spellcheck="false" autocapitalize="off" placeholder="Colle un SMS, un e-mail ou un lien. Tu peux aussi déposer une capture d’écran."></textarea>
+<div role="status" id="status"></div>
+<details id="advanced"><summary>Comparer avec un site officiel (facultatif)</summary>
+<label for="domain">Domaine connu indépendamment du message</label><input id="domain" placeholder="Ex. bpost.be" autocomplete="off" spellcheck="false" autocapitalize="off"></details>
+<button id="run" class="primary">Analyser</button></section>
+<article hidden id="report" tabindex="-1" aria-live="polite"><h2 id="title"></h2><p id="advice"></p><div id="hosts"></div><ul id="reasons"></ul><p id="imageNote"></p>
+<button class="primary" id="again">Nouvelle analyse</button><button class="link" id="edit">Corriger le texte</button></article>
+<div id="demos"><button class="link" id="demo">Tester un faux SMS</button><button class="link" id="sample">Tester une capture</button></div>
+<details><summary>Comment vérifier un lien ou un QR code ?</summary><p>Sur mobile, fais un appui long puis choisis « Copier le lien » si cette option est proposée. Sur PC, utilise le clic droit. Le texte d’un bouton peut cacher une autre adresse. Une capture ne permet de lire que ce qui est visible.</p><p>Compare le domaine affiché avec celui du site officiel. Dans <strong>bpost.be.suivi.example</strong>, « bpost.be » sert de leurre. Pour vérifier une demande, passe par l’application habituelle ou appelle un numéro déjà connu.</p></details>
+<details><summary>J’ai déjà cliqué, que faire ?</summary><p>Ferme la page suspecte. Si tu as communiqué un mot de passe, change-le depuis le site officiel sur un appareil fiable et ferme les sessions inconnues. Si tu as transmis des données bancaires ou validé un paiement, contacte immédiatement ta banque via son application ou le numéro figurant sur ta carte.</p></details>
+<details><summary>Confidentialité et limites</summary><p>Masque les mots de passe, codes et données personnelles avant de commencer. Chaque nouveau collage remplace le contenu. Aucun historique n’est enregistré par l’outil. « Tout effacer » vide cette page, mais ne supprime pas le presse-papiers de ton appareil.</p><p>Le site est hébergé sur GitHub Pages. Pour les images, le navigateur télécharge les outils de lecture Tesseract.js et jsQR depuis jsDelivr. Ces services reçoivent les requêtes de chargement. L’outil traite le texte et les pixels localement.</p><p>Une capture nette et recadrée donne de meilleurs résultats. Un seul QR peut être lu par image. Les textes flous, tronqués, les redirections, les logos, les pièces jointes et l’identité réelle de l’expéditeur ne peuvent pas être vérifiés de façon fiable. Aucun test ne garantit qu’un message est sûr.</p></details>
+<footer>ATLAS SHIELD · 2.0 · FR3D</footer></main>
 <script>
 function inspect(raw,expected=''){
  const notes=new Set(),hosts=new Set();let risk=0;
@@ -23,6 +34,11 @@ function inspect(raw,expected=''){
  if(!raw.trim())throw Error('Colle un texte ou un lien à vérifier.')
  if(raw.length>30000)throw Error('Texte trop long. Analyse des extraits de moins de 30 000 caractères.')
  expected=expected.trim().toLowerCase()
+ if(expected.includes('/')||expected.includes('?')||expected.includes('#')){
+ try{const ref=new URL(/^https?:\/\//.test(expected)?expected:'https://'+expected);if(!ref.hostname||ref.username||ref.password)throw Error();expected=ref.hostname}
+ catch{throw Error('Indique le domaine officiel, par exemple bpost.be.')}}
+ expected=expected.replace(/^www\./,'').replace(/\.$/,'')
+ if(/^(?:co\.uk|com\.au|co\.nz|github\.io|pages\.dev|blogspot\.com)$/.test(expected))throw Error('Précise le nom du site avant ce suffixe.')
  if(expected&&!/^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}$/.test(expected))throw Error('Indique uniquement le domaine, par exemple tiktok.com.')
  if(/[\u200b-\u200f\u202a-\u202e\u2060-\u2069\ufeff]/u.test(raw))add('Caractères invisibles ou sens de lecture modifié.',2)
  let t=raw.normalize('NFKC').replace(/[\u200b-\u200f\u202a-\u202e\u2060-\u2069\ufeff]/g,'').replace(/[。｡]/g,'.')
@@ -33,35 +49,203 @@ function inspect(raw,expected=''){
  if(/anydesk|teamviewer|contrôle à distance|désactiv\w* (?:l.antivirus|defender)|powershell|windows\s*\+\s*r/i.test(t))add('Prise de contrôle ou commande système évoquée.',2)
  if(/\.(exe|msi|scr|cmd|bat|ps1|vbs|js|apk|lnk|hta|iso|jar|com\.exe|docm|xlsm)\b/i.test(t))add('Nom de fichier pouvant lancer du code.',2)
  if(/\.(zip|rar|7z)\b/i.test(t))add('Archive à vérifier avant extraction.')
+ const money=/virement|carte bancaire|frais (?:de livraison|de port|de douane)|paiement|gift card|iban|crypto|payer|régle[rz]|payez|[0-9]\s*€|bank details|pay now/i.test(t)
+ const urgent=/urgence|urgent|suspend|bloqu[ée]|derni[eè]re? (?:chance|rappel)|immédiat|expire|sous \d+ ?h|within \d+ hours|final notice|dès maintenant/i.test(t)
+ const delivery=/colis|livraison|bpost|mondial relay|chronopost|dhl|parcel|delivery/i.test(t)
+ const impersonation=/nouveau num[ée]ro|j.ai (?:perdu|cassé) mon|c.est (?:moi|ton fils|ta fille)|new number/i.test(t)
+ const prize=/gagn[ée]|cadeau|remboursement|refund|félicitations|récompense|giveaway|nitro gratuit|free nitro|claim your/i.test(t)
+ const access=/vérifi\w* (?:votre|ton)|confirm\w* (?:votre|ton)|connecte[zr]?[- ]|identifiants?|log ?in|sign in|actualis\w* (?:vos|tes)|authentifi|scanne[zr]?|valide[zr]? (?:la|le|dans)|itsme/i.test(t)
+ if(impersonation)add('Changement de numéro annoncé. Rappelle la personne sur son ancien numéro.',money?2:1)
+ if(money&&(delivery||prize||urgent))add('Paiement associé à une livraison, une promesse ou une urgence. Vérifie directement auprès du service.',2)
+ else if(money)add('Montant ou paiement mentionné. Vérifie le bénéficiaire avant toute opération.')
+ if(/ne (?:dis|dites|préviens|prévenez) (?:rien|personne)|reste entre nous|keep (?:it|this) secret/i.test(t))add('Demande de secret. Parle à une personne de confiance.',money?2:1)
+ if(/(?:install|télécharg|download|ouvrir|lancer).{0,80}(?:brief|archive|logiciel|application|fichier|setup|launcher)|désactive[rz]? (?:la protection|l.antivirus)/i.test(t))add('Invitation à ouvrir un fichier ou installer un programme. Vérifie la source.')
+ if(/(?:hxxps?|https?)\s*:\s*\/\s*\/|\[\.\]|\(\.\)/i.test(t)){
+ let plain=t.replace(/hxxp(s?)/gi,'http$1').replace(/\[\.\]|\(\.\)/g,'.').replace(/https?\s*:\s*\/\s*\/\s*/gi,v=>v.replace(/\s/g,''))
+ if(plain!==t){add('Lien masqué ou fragmenté. Adresse reconstituée à vérifier.');t=plain}
+ }
+ if(/https?:\/\/[^\s<>]*\s+\.|\b[\w-]+\.\s+(?:be|fr|com|net|org)\b|https?:\/\/\S*…/i.test(t))add('Adresse possiblement coupée. Copie le lien complet sans l’ouvrir.')
+ const short=/^(?:.*\.)?(?:bit\.ly|t\.co|tinyurl\.com|urlz\.fr|cutt\.ly|is\.gd|shorturl\.at|rebrand\.ly|tiny\.cc|rb\.gy|ow\.ly|goo\.gl|buff\.ly|lnkd\.in|qrco\.de|short\.io|s\.id|t\.ly|linktr\.ee)$/
  let links=t.replace(/[,;](?=https?:\/\/)/gi,' ').match(/(?<![\p{L}\d_.-])(?:[a-z][a-z0-9+.-]{0,40}:\/\/|(?:[\p{L}\d_-]{1,63}\.)+(?:[\p{L}]{2,63}|xn--[\w-]+|\d{1,3})(?=[\/:?#\s.,!;)"'<>]|$))[^\s<>"']*/giu)||[]
  if(links.length>50)throw Error('Plus de 50 adresses détectées. Découpe le texte.')
  for(let item of links){
  let u;try{u=new URL((/^[a-z][a-z0-9+.-]*:\/\//i.test(item)?'':'https://')+item.replace(/[.,!;)\]]+$/,''))}catch{add('Adresse mal formée.',2);continue}
- let h=u.hostname.replace(/\.$/,'');hosts.add(h)
+ let h=u.hostname.replace(/\.$/,'')
+ if(!h){add('Adresse sans domaine identifiable.',2);continue}
+ if(/^[^/:]+\.(?:exe|apk|msi|pdf|png|jpg|rar|zip|docx?|xlsx?|scr|bat|js|ps1|iso|lnk)$/i.test(item)&&!/\.(?:zip)$/i.test(item))continue
+ hosts.add(h)
+ if(short.test(h))add('Lien raccourci ou page de liens. Destination finale inconnue.')
+ if(/(?:^|\.)(?:[a-z0-9-]+\.){4,}[a-z]+$/.test(h))add('Nombreux sous-domaines. Vérifie surtout la fin de l’adresse.')
+ if(/(?:^|[.-])(?:bpost|itsme|paypal|facebook|instagram|microsoft|tiktok|netflix|amazon|google|whatsapp|discord|dhl|ing|kbc|belfius|crelan|proximus)\.(?:be|fr|com|net|org|lu|nl)\./.test(h))add('Un nom connu est placé devant un autre domaine.',2)
+ if(/(?:^|[.-])(?:bpost|itsme|paypal|facebook|instagram|microsoft|tiktok|netflix|amazon|google|whatsapp|discord|dhl|ing|kbc|belfius|crelan|proximus)[-](?:secure|suivi|login|verif|confirm|help|support|livraison|pay|info|colis|id|account|service)/.test(h))add('Marque suivie de termes techniques dans l’adresse. Possible imitation.')
+ if(expected&&!h.endsWith('.'+expected)&&h!==expected&&h.includes(expected))add('Le domaine attendu apparaît à un emplacement trompeur.',2)
+ for(const val of u.searchParams.values()){
+ if(/^https?:\/\//i.test(val))try{let dest=new URL(val).hostname;if(dest!==h){add('Redirection possible vers '+dest+'.');if(expected&&dest!==expected&&!dest.endsWith('.'+expected))add('La destination indiquée diffère du site attendu.',2)}}catch{}
+ }
  if(!/^https?:\/\//i.test(item)&&!item.startsWith('www.'))add('Adresse sans protocole explicite. Vérifie le lien réel.',0);if(u.protocol!=='https:')add('Protocole différent de HTTPS.')
  if(u.username||u.password||item.includes('\\'))add('Adresse ambiguë ou identité placée avant le domaine.',2)
  if(expected&&h!==expected&&!h.endsWith('.'+expected))add('Domaine différent de '+expected+' → '+h,2)
  if(/(^|\.)xn--/.test(h))add('Domaine internationalisé. Vérifie les lettres ressemblantes.')
  if(/^\d+\.\d+\.\d+\.\d+$|^\[/.test(h))add('Adresse IP directe.')
- if(/(^|\.)(bit\.ly|t\.co|tinyurl\.com|urlz\.fr|cutt\.ly|is\.gd|shorturl\.at)$/.test(h))add('Lien raccourci. Destination finale inconnue.')
+
  if(u.port)add('Port inhabituel.')
  if(/https?(:|%3a)/i.test(u.search))add('Autre destination possible dans les paramètres.')
  try{if(/\.(exe|apk|scr|cmd|ps1|msi|lnk|bat|hta|vbs|jar)$/i.test(decodeURIComponent(u.pathname)))add('Lien vers un fichier exécutable.',2)}catch{add('Encodage inhabituel.')}
  }
- if(!hosts.size)add('Aucune adresse reconnue. Le domaine ne peut pas être vérifié.',expected?1:0)
- return {risk,lines:[...Array.from(hosts,h=>'Hôte repéré · '+h),...notes]}
+ if(hosts.size){
+ if(urgent)add('Le message pousse à agir vite avec un lien.',access||prize?2:1)
+ if(access)add('Validation ou connexion demandée avec un lien. Utilise plutôt l’application officielle.',money?2:1)
+ if(prize)add('Promesse de gain ou de remboursement associée à un lien.')
+ if(delivery&&(money||urgent||/colis|livraison|parcel|delivery/i.test(t)))add('Vérifie la livraison dans le suivi officiel du transporteur.',money?2:1)
+ if(hosts.size>1)add('Plusieurs domaines repérés. Identifie celui du lien réellement proposé.')
+ }
+ if(!hosts.size)add('Aucune adresse reconnue. Le domaine ne peut pas être vérifié.',expected||/https?:|www\.|…|\[\.\]/i.test(t)?1:0)
+ return {risk,hosts:[...hosts],lines:[...notes]}
 }
-const $=id=>document.getElementById(id),m=$('msg'),d=$('domain'),box=$('report')
-function hide(){box.hidden=true;box.children[1].replaceChildren()}
-m.oninput=d.oninput=hide
-$('run').onclick=()=>{
+const $=id=>document.getElementById(id),m=$('msg'),d=$('domain'),box=$('report'),statusLine=$('status')
+let task=0,frame,timer,fromImage='',busy=false
+function hide(){box.hidden=true;$('hosts').replaceChildren();$('reasons').replaceChildren()}
+function stop(){
+ task++;clearTimeout(timer);if(frame)frame.remove();frame=null;busy=false;$('run').disabled=false
+ $('run').textContent='Analyser';$('file').value=''
+}
+function reset(focus=false){
+ stop();hide();fromImage='';$('preview').width=1;$('preview').height=1;$('box').hidden=true
+ m.value=d.value='';$('advanced').open=false;statusLine.textContent=''
+ if(focus){m.focus({preventScroll:true});$('panel').scrollIntoView({block:'start'})}
+}
+function startNew(){reset(true)}
+$('clear').onclick=$('again').onclick=startNew
+$('edit').onclick=()=>{m.focus();m.scrollIntoView({block:'center'})}
+m.oninput=()=>{if(busy)stop();hide();statusLine.textContent=''}
+d.oninput=hide
+function show(data){
+ const risk=data.risk
+ box.style.setProperty('--tone',['#84dafa','#ffd078','#ff908c','#ddd'][risk])
+ $('title').textContent=['Aucun signal évident','Vérification conseillée','Risque élevé · ne clique pas','Analyse impossible'][risk]
+ $('advice').textContent=['Ce résultat ne garantit pas que le message est fiable. Vérifie l’expéditeur avant d’agir.','Avant de répondre, confirme la demande par un autre canal.','Ne paie rien et ne communique aucun code. Ouvre toi-même l’application officielle ou appelle un numéro connu.','Corrige la saisie ou essaie un extrait plus court.'][risk]
+ function put(id,tag,items){$(id).replaceChildren(...items.map(s=>{let e=document.createElement(tag);e.textContent=s;return e}))}
+ put('hosts','code',(data.hosts||[]).map(h=>'Domaine repéré · '+h))
+ put('reasons','li',data.lines)
+ $('imageNote').textContent=fromImage
+ box.hidden=false;box.focus({preventScroll:true});box.scrollIntoView({block:'nearest'})
+}
+function analyze(){
+ if(busy)return
  let r;try{r=inspect(m.value,d.value)}catch(e){r={risk:3,lines:[e.message]}}
- let i=r.risk;box.style.setProperty('--tone',['#84dafa','#ffd078','#ff908c','#ddd'][i])
- box.children[0].textContent=['Aucun signal évident · prudence','Vérification conseillée','Risque élevé · ne clique pas','Analyse impossible'][i]
- box.children[1].replaceChildren(...r.lines.map(s=>{let li=document.createElement('li');li.textContent=s;return li}))
- box.children[2].textContent=i===3?'': 'L’identité reste à confirmer. Passe par ton application habituelle ou un contact connu.'
- box.hidden=false;box.focus()
+ show(r)
 }
-$('clear').onclick=()=>{m.value=d.value='';hide();m.focus()}
-$('demo').onclick=()=>{if((m.value||d.value)&&!confirm('Remplacer la saisie par un exemple fictif ?'))return;m.value='Urgent ! Compte suspendu. Confirme ton code de sécurité sur https://tiktok.com.controle.example/';d.value='tiktok.com';$('run').click()}
-</script></html>
+$('run').onclick=analyze
+function replaceText(text){
+ if(!text.trim()){statusLine.textContent='Aucun texte à coller. Copie un message ou ajoute une capture.';return}
+ const first=!m.value&&!fromImage,expected=first?d.value:''
+ reset();m.value=text;d.value=expected;$('advanced').open=!!expected;analyze()
+}
+document.addEventListener('paste',e=>{
+ if(e.target===d&&e.clipboardData?.getData('text/plain'))return
+ let f=e.clipboardData?.files?.[0],txt=e.clipboardData?.getData('text/plain')
+ if(f||txt){e.preventDefault();if(f)imageFile(f);else replaceText(txt)}
+})
+$('paste').onclick=async()=>{
+ const id=task
+ try{
+ if(navigator.clipboard.read){
+ const items=await navigator.clipboard.read()
+ for(const item of items){
+ const type=item.types.find(t=>/^image\/(png|jpeg|webp|bmp)$/.test(t))
+ if(type){let f=await item.getType(type);if(id===task)imageFile(f);return}
+ if(item.types.includes('text/plain')){let text=await (await item.getType('text/plain')).text();if(id===task)replaceText(text);return}
+ }
+ }
+ let text=await navigator.clipboard.readText();if(id===task)replaceText(text)
+ }catch{if(id===task){m.focus();m.select();statusLine.textContent='Fais un appui long puis « Coller », utilise Ctrl + V ou choisis Image / QR.'}}
+}
+$('photo').onclick=()=>$('file').click()
+$('file').onchange=e=>{let f=e.target.files[0];if(f)imageFile(f)}
+document.addEventListener('dragover',e=>{e.preventDefault();$('panel').classList.add('over')})
+document.addEventListener('dragleave',()=> $('panel').classList.remove('over'))
+document.addEventListener('drop',e=>{
+ e.preventDefault();$('panel').classList.remove('over')
+ if(e.dataTransfer.files.length>1){statusLine.textContent='Dépose une seule image à la fois.';return}
+ if(e.dataTransfer.files[0])imageFile(e.dataTransfer.files[0]);else replaceText(e.dataTransfer.getData('text/plain'))
+})
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape')startNew()
+ if((e.ctrlKey||e.metaKey)&&e.key==='Enter'){e.preventDefault();analyze()}
+})
+$('demo').onclick=()=>{reset();m.value='Urgent ! Votre colis est bloqué. Payez 1,99 € sur https://bpost.be.suivi.example/';d.value='bpost.be';$('advanced').open=true;analyze()}
+$('sample').onclick=()=>{
+ let c=document.createElement('canvas');c.width=1040;c.height=340;let x=c.getContext('2d')
+ x.fillStyle='white';x.fillRect(0,0,c.width,c.height);x.fillStyle='#102135';x.font='bold 43px Arial'
+ x.fillText('Urgent ! Votre colis est bloqué.',44,85);x.font='40px Arial';x.fillText('Frais de livraison : 1,99 €',44,175);x.fillText('https://bpost.be.suivi.example/',44,265)
+ imageFile(c)
+}
+function reader(){
+ const send=data=>parent.postMessage(data,'*')
+ function load(path){return new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/'+path;s.onload=ok;s.onerror=no;document.head.appendChild(s)})}
+ onmessage=async e=>{
+ if(e.source!==parent)return
+ const {pixels,raw}=e.data
+ let qr='',txt='',confidence=0,qrOK=false,ocrOK=false
+ const scan=load('jsqr@1.4.0/dist/jsQR.js').then(()=>{
+ qr=jsQR(pixels.data,pixels.width,pixels.height,{inversionAttempts:'attemptBoth'})?.data||'';qrOK=true;send({qr})
+ }).catch(()=>{})
+ try{
+ await load('tesseract.js@6.0.1/dist/tesseract.min.js')
+ const worker=await Tesseract.createWorker('fra',1,{cacheMethod:'none',workerPath:'https://cdn.jsdelivr.net/npm/tesseract.js@6.0.1/dist/worker.min.js',corePath:'https://cdn.jsdelivr.net/npm/tesseract.js-core@6.0.0',langPath:'https://cdn.jsdelivr.net/npm/@tesseract.js-data/fra@1.0.0/4.0.0_best_int',logger:p=>{if(p.status==='recognizing text')send({pct:Math.round(p.progress*100)})},errorHandler:()=>send({failed:true})})
+ const {data}=await worker.recognize(new Uint8Array(raw))
+ txt=data.text.trim();confidence=data.confidence;ocrOK=true;await worker.terminate()
+ }catch{}
+ await scan;send({done:true,txt,qr,confidence,qrOK,ocrOK})
+ }
+ send({ready:true})
+}
+async function imageFile(f){
+ let expected=!m.value&&!fromImage?d.value:''
+ reset();d.value=expected;$('advanced').open=!!expected
+ if(!(f instanceof HTMLCanvasElement)&&(!/^image\/(png|jpeg|webp|bmp)$/i.test(f.type)||f.size>15*1024*1024)){
+ statusLine.textContent='Choisis une image PNG, JPG, WebP ou BMP de 15 Mo maximum. Pour un PDF ou une photo HEIC, fais une capture.';return}
+ const id=task;busy=true;$('run').disabled=true;$('run').textContent='Lecture en cours…'
+ const info=s=>{if(task===id)statusLine.textContent=s}
+ info('Préparation de l’image…')
+ let qr=''
+ function finish(r){
+ if(id!==task)return
+ stop()
+ const t=(r.txt||'').trim(),q=r.qr||qr
+ if(!q&&!t){statusLine.textContent=r.ocrOK?'Aucun texte ni QR lisible. Recadre le message, augmente le contraste ou colle le texte.':'Lecture indisponible. Vérifie ta connexion ou utilise « Extraire le texte » dans ta galerie puis colle-le ici.';return}
+ m.value=[q,t].filter(Boolean).join('\n')
+ fromImage=[q?'QR détecté. Son contenu figure en premier.':'',!r.qrOK&&!q?'Lecture QR indisponible.':'',!r.ocrOK?'Le texte de l’image n’a pas pu être lu.':t?'Vérifie le texte reconnu avant de te fier au résultat.':'Aucun autre texte reconnu.',t&&r.confidence<65?'Lecture incertaine. Recadre la capture.':''].filter(Boolean).join(' ')
+ statusLine.textContent=fromImage
+ let result;try{result=inspect(m.value,d.value)}catch(e){result={risk:3,lines:[e.message]}}
+ if((t&&r.confidence<65)||!r.ocrOK||(!r.qrOK&&!q))result.risk=Math.max(result.risk,1)
+ show(result)
+ }
+ timer=setTimeout(()=>finish({}),90000)
+ try{
+ const img=f instanceof HTMLCanvasElement?f:await createImageBitmap(f)
+ if(id!==task){img.close?.();return}
+ const w=img.width,h=img.height
+ const scale=Math.min(2,Math.max(1,1080/w),2600/Math.max(w,h),Math.sqrt(3600000/(w*h)))
+ const c=$('preview');c.width=Math.max(1,Math.round(w*scale));c.height=Math.max(1,Math.round(h*scale))
+ const x=c.getContext('2d',{willReadFrequently:true});x.fillStyle='white';x.fillRect(0,0,c.width,c.height);x.drawImage(img,0,0,c.width,c.height);img.close?.();$('box').hidden=false
+ const pixels=x.getImageData(0,0,c.width,c.height)
+ const raw=await (await new Promise(resolve=>c.toBlob(resolve,'image/png'))).arrayBuffer()
+ if(id!==task)return
+ info('Lecture du QR et du texte sur cet appareil. Le premier chargement peut prendre une minute.')
+ frame=document.createElement('iframe');frame.setAttribute('sandbox','allow-scripts');frame.hidden=true
+ frame.srcdoc='<!doctype html><meta charset="utf-8"><script>('+reader.toString()+')()<\/script>'
+ frame.onresult=r=>{
+ if(id!==task)return
+ if(r.ready)frame.contentWindow.postMessage({pixels,raw},'*')
+ if(r.qr)qr=r.qr
+ if(r.pct!=null)info('Lecture du texte · '+r.pct+' %')
+ if(r.failed){clearTimeout(timer);timer=setTimeout(()=>finish({qr}),2500)}
+ if(r.done)finish(r)
+ }
+ document.body.appendChild(frame)
+ }catch{if(id===task){stop();statusLine.textContent='Image illisible sur ce navigateur. Essaie une capture PNG ou colle le texte.'}}
+}
+window.addEventListener('message',e=>{if(frame&&e.source===frame.contentWindow&&e.data)frame.onresult(e.data)})
+window.addEventListener('pagehide',()=>reset())
+</script></body></html>
