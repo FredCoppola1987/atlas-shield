@@ -1,0 +1,67 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<meta name="description" content="Analyse gratuitement un lien, SMS ou message suspect dans ton navigateur. ATLAS SHIELD par FR3D."><title>ATLAS SHIELD par FR3D • Vérifier un lien ou un message</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:24px 18px 48px;max-width:780px;background:radial-gradient(ellipse at 80% 0,#103244,transparent 58%),#08111e;color:#eff7ff;font:16px/1.5 system-ui,sans-serif;min-height:100vh}
+header,nav{display:flex;align-items:center;gap:12px}header{font-weight:800;letter-spacing:2px;font-size:14px}b,summary,small{color:#5be6ca}small{margin-left:auto;letter-spacing:1px;font-size:11px}h1{font-size:clamp(28px,5vw,41px);letter-spacing:-1.3px;line-height:1.12;margin:38px 0 12px}p,footer{color:#aec2d5;margin:8px 0 20px}section,article,details{background:#101f31;border:1px solid #293d51;border-radius:20px;padding:clamp(16px,4vw,27px);margin-top:16px}
+label{font-weight:600;font-size:14px}textarea,input,button{font:inherit;border:1px solid #395269;border-radius:11px;color:inherit;background:#091523;padding:13px;width:100%;margin:7px 0 15px}textarea{resize:vertical;min-height:122px}button,summary{cursor:pointer;font-weight:650}button{margin:0;width:auto}button:first-child{background:#60ebcc;color:#081d27;border-color:transparent;flex:1}button:hover{filter:brightness(1.13)}button:focus-visible,input:focus,textarea:focus{outline:2px solid #72bcff}nav+button{background:none;color:#a8c9ec;border:none;padding:14px 0 0;font-size:14px}article{border-left:5px solid var(--tone);overflow-wrap:anywhere}h2{font-size:21px;color:var(--tone);margin:0}ul{padding-left:20px}li{margin:9px 0}article p,details p{margin-bottom:0}footer{font-size:14px;margin-top:22px}span{font-size:14px;color:#a5bdd6}summary{font-size:15px}
+@media(max-width:440px){header{letter-spacing:1px;gap:8px}small{font-size:10px}section{padding:14px}nav{gap:8px}button{padding:12px}body{padding:20px 14px}} </style>
+<header><svg width="35" height="40" viewBox="0 0 36 40" fill="none" stroke="#60ebcc" stroke-width="2.6"><path d="M18 2 33 8V19Q32 31 18 38Q4 31 3 19V8Z"/><path d="m10 25 8-15 8 15m-12-5h8"/></svg><div>ATLAS <b>SHIELD</b></div><small>PAR FR3D</small></header>
+<h1>Un doute avant de cliquer ?</h1><p>Vérifie un lien, un SMS ou une offre de partenariat. Le texte collé est analysé dans ton navigateur, sans être transmis par l’outil.</p>
+<noscript>Analyse indisponible dans cet aperçu. Ouvre le fichier avec un navigateur compatible JavaScript.</noscript>
+<section><label for="msg">Message ou adresse à vérifier</label><textarea id="msg" autocomplete="off" spellcheck="false" placeholder="Colle le texte ici, sans mot de passe, code ni donnée privée."></textarea>
+<label for="domain">Domaine attendu <span>· facultatif</span></label><input id="domain" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="Ex. tiktok.com">
+<nav><button id="run">Analyser</button><button id="clear">Effacer</button></nav><button id="demo">Essayer un faux SMS →</button></section>
+<article hidden id="report" tabindex="-1" aria-live="polite"><h2></h2><ul></ul><p></p></article>
+<details><summary>Comment vérifier l’expéditeur ?</summary><p>Ouvre toi-même l’application habituelle ou appelle un numéro déjà connu. Pour une collaboration, confirme le brief avec la marque avant de lancer un fichier. Saisis un domaine obtenu indépendamment du message. Le contrôle accepte aussi ses sous-domaines.</p></details>
+<details><summary>Sur Android</summary><p>Dans le Play Store, touche ton profil puis Play Protect pour vérifier tes applications. ATLAS analyse uniquement le texte que tu colles ici. Il ne lit ni tes SMS ni tes notifications.</p></details>
+<footer>ATLAS SHIELD par FR3D · 1.0 · Analyse par règles. Aucun historique créé par l’outil. Les sites, redirections, pièces jointes et identités ne sont pas vérifiés. Un résultat sans alerte peut masquer une fraude.</footer>
+<script>
+function inspect(raw,expected=''){
+ const notes=new Set(),hosts=new Set();let risk=0;
+ function add(s,n=1){notes.add(s);risk=Math.max(n,risk)}
+ if(!raw.trim())throw Error('Colle un texte ou un lien à vérifier.')
+ if(raw.length>30000)throw Error('Texte trop long. Analyse des extraits de moins de 30 000 caractères.')
+ expected=expected.trim().toLowerCase()
+ if(expected&&!/^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}$/.test(expected))throw Error('Indique uniquement le domaine, par exemple tiktok.com.')
+ if(/[\u200b-\u200f\u202a-\u202e\u2060-\u2069\ufeff]/u.test(raw))add('Caractères invisibles ou sens de lecture modifié.',2)
+ let t=raw.normalize('NFKC').replace(/[\u200b-\u200f\u202a-\u202e\u2060-\u2069\ufeff]/g,'').replace(/[。｡]/g,'.')
+ if(/\b(?:javascript|data|file|intent|vbscript|ms-appinstaller):/i.test(t))add('Lien spécial pouvant déclencher une action.',2)
+ if(/\b(?:urgent|immédiatement|suspendu|dernier rappel|within 24 hours|dernière chance|sous 24h)\b/iu.test(t))add('Pression pour agir vite.')
+ if(/mot de passe|password|code (?:de |à )?(?:validation|sécurité|connexion|vérification|6 chiffres)|\b(?:otp|pin|2fa|cvv|seed phrase)\b/i.test(t))add('Mention d’un secret ou d’un code de sécurité. Ne le communique pas.',2)
+ if(/virement|carte bancaire|frais de livraison|paiement|gift card|iban|crypto/i.test(t))add('Demande financière possible. Confirme-la par un autre canal.')
+ if(/anydesk|teamviewer|contrôle à distance|désactiv\w* (?:l.antivirus|defender)|powershell|windows\s*\+\s*r/i.test(t))add('Prise de contrôle ou commande système évoquée.',2)
+ if(/\.(exe|msi|scr|cmd|bat|ps1|vbs|js|apk|lnk|hta|iso|jar|com\.exe|docm|xlsm)\b/i.test(t))add('Nom de fichier pouvant lancer du code.',2)
+ if(/\.(zip|rar|7z)\b/i.test(t))add('Archive à vérifier avant extraction.')
+ let links=t.replace(/[,;](?=https?:\/\/)/gi,' ').match(/(?<![\p{L}\d_.-])(?:[a-z][a-z0-9+.-]{0,40}:\/\/|(?:[\p{L}\d_-]{1,63}\.)+(?:[\p{L}]{2,63}|xn--[\w-]+|\d{1,3})(?=[\/:?#\s.,!;)"'<>]|$))[^\s<>"']*/giu)||[]
+ if(links.length>50)throw Error('Plus de 50 adresses détectées. Découpe le texte.')
+ for(let item of links){
+ let u;try{u=new URL((/^[a-z][a-z0-9+.-]*:\/\//i.test(item)?'':'https://')+item.replace(/[.,!;)\]]+$/,''))}catch{add('Adresse mal formée.',2);continue}
+ let h=u.hostname.replace(/\.$/,'');hosts.add(h)
+ if(!/^https?:\/\//i.test(item)&&!item.startsWith('www.'))add('Adresse sans protocole explicite. Vérifie le lien réel.',0);if(u.protocol!=='https:')add('Protocole différent de HTTPS.')
+ if(u.username||u.password||item.includes('\\'))add('Adresse ambiguë ou identité placée avant le domaine.',2)
+ if(expected&&h!==expected&&!h.endsWith('.'+expected))add('Domaine différent de '+expected+' → '+h,2)
+ if(/(^|\.)xn--/.test(h))add('Domaine internationalisé. Vérifie les lettres ressemblantes.')
+ if(/^\d+\.\d+\.\d+\.\d+$|^\[/.test(h))add('Adresse IP directe.')
+ if(/(^|\.)(bit\.ly|t\.co|tinyurl\.com|urlz\.fr|cutt\.ly|is\.gd|shorturl\.at)$/.test(h))add('Lien raccourci. Destination finale inconnue.')
+ if(u.port)add('Port inhabituel.')
+ if(/https?(:|%3a)/i.test(u.search))add('Autre destination possible dans les paramètres.')
+ try{if(/\.(exe|apk|scr|cmd|ps1|msi|lnk|bat|hta|vbs|jar)$/i.test(decodeURIComponent(u.pathname)))add('Lien vers un fichier exécutable.',2)}catch{add('Encodage inhabituel.')}
+ }
+ if(!hosts.size)add('Aucune adresse reconnue. Le domaine ne peut pas être vérifié.',expected?1:0)
+ return {risk,lines:[...Array.from(hosts,h=>'Hôte repéré · '+h),...notes]}
+}
+const $=id=>document.getElementById(id),m=$('msg'),d=$('domain'),box=$('report')
+function hide(){box.hidden=true;box.children[1].replaceChildren()}
+m.oninput=d.oninput=hide
+$('run').onclick=()=>{
+ let r;try{r=inspect(m.value,d.value)}catch(e){r={risk:3,lines:[e.message]}}
+ let i=r.risk;box.style.setProperty('--tone',['#84dafa','#ffd078','#ff908c','#ddd'][i])
+ box.children[0].textContent=['Aucun signal évident · prudence','Vérification conseillée','Risque élevé · ne clique pas','Analyse impossible'][i]
+ box.children[1].replaceChildren(...r.lines.map(s=>{let li=document.createElement('li');li.textContent=s;return li}))
+ box.children[2].textContent=i===3?'': 'L’identité reste à confirmer. Passe par ton application habituelle ou un contact connu.'
+ box.hidden=false;box.focus()
+}
+$('clear').onclick=()=>{m.value=d.value='';hide();m.focus()}
+$('demo').onclick=()=>{if((m.value||d.value)&&!confirm('Remplacer la saisie par un exemple fictif ?'))return;m.value='Urgent ! Compte suspendu. Confirme ton code de sécurité sur https://tiktok.com.controle.example/';d.value='tiktok.com';$('run').click()}
+</script></html>
