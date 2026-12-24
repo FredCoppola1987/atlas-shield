@@ -26,7 +26,7 @@ label{font-weight:600;font-size:14px}textarea,input,button{font:inherit;border:1
 <details><summary>Comment vérifier un lien ou un QR code ?</summary><p>Sur mobile, fais un appui long puis choisis « Copier le lien » si cette option est proposée. Sur PC, utilise le clic droit. Le texte d’un bouton peut cacher une autre adresse. Une capture ne permet de lire que ce qui est visible.</p><p>Compare le domaine affiché avec celui du site officiel. Dans <strong>bpost.be.suivi.example</strong>, « bpost.be » sert de leurre. Pour vérifier une demande, passe par l’application habituelle ou appelle un numéro déjà connu.</p></details>
 <details><summary>J’ai déjà cliqué, que faire ?</summary><p>Ferme la page suspecte. Si tu as communiqué un mot de passe, change-le depuis le site officiel sur un appareil fiable et ferme les sessions inconnues. Si tu as transmis des données bancaires ou validé un paiement, contacte immédiatement ta banque via son application ou le numéro figurant sur ta carte.</p></details>
 <details><summary>Confidentialité et limites</summary><p>Masque les mots de passe, codes et données personnelles avant de commencer. Chaque nouveau collage remplace le contenu. Aucun historique n’est enregistré par l’outil. « Tout effacer » vide cette page, mais ne supprime pas le presse-papiers de ton appareil.</p><p>Le site est hébergé sur GitHub Pages. Pour les images, le navigateur télécharge les outils de lecture Tesseract.js et jsQR depuis jsDelivr. Ces services reçoivent les requêtes de chargement. L’outil traite le texte et les pixels localement.</p><p>Une capture nette et recadrée donne de meilleurs résultats. Un seul QR peut être lu par image. Les textes flous, tronqués, les redirections, les logos, les pièces jointes et l’identité réelle de l’expéditeur ne peuvent pas être vérifiés de façon fiable. Aucun test ne garantit qu’un message est sûr.</p></details>
-<footer>ATLAS SHIELD · 2.0 · FR3D</footer></main>
+<footer>ATLAS SHIELD · 2.1 · FR3D</footer></main>
 <script>
 function inspect(raw,expected=''){
  const notes=new Set(),hosts=new Set();let risk=0;
@@ -99,6 +99,21 @@ function inspect(raw,expected=''){
  if(delivery&&(money||urgent||/colis|livraison|parcel|delivery/i.test(t)))add('Vérifie la livraison dans le suivi officiel du transporteur.',money?2:1)
  if(hosts.size>1)add('Plusieurs domaines repérés. Identifie celui du lien réellement proposé.')
  }
+
+ const plain=t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[\W_]+/g,' ').trim()
+ const spam=/dans (?:le|les) spams?|identifies? comme spam|signaler comme non spam|ce message semble dangereux|message (?:est )?(?:potentiellement )?frauduleux|why is this message in spam|report not spam|similar to messages.{0,100}marked as spam|this message seems dangerous/.test(plain)
+ const cheers=/\b(?:fe[l1i][il1]c[il1]tat[i1l]ons?|congratulations?|bravo)\b/.test(plain)
+ const reward=/\b(?:rec[o0]mpens[e3]s?|cadeaux?|gagnant[e]?s?|vous avez gagne|tu as gagne|gagnez|laureat|lot offert|votre lot|votre gain|tirage au sort|vous avez ete selectionne|winner|won|prize|giveaway|reward|selected to receive|free gift)\b/.test(plain)
+ const claim=/\b(?:reclame[rz]?|recupere[rz]?|obtene[rz]|retire[rz]|claim|redeem|collect)\b/.test(plain)
+ const confirm=/\b(?:confirm\w*|valid\w*|clique[rz]|renseign\w*|recevoir votre|finalise[rz]|active[rz]|click here|verify|confirm now)\b/.test(plain)
+ const offer=/\b(?:offert[e]?|gratuit[e]?|prix|bon d achat|carte cadeau|livraison|maintenant|now|your gift)\b/.test(plain)
+ const lure=reward||cheers||claim
+ if(spam)add('Un avertissement de la messagerie est visible. Laisse ce message dans les indésirables.',lure||access||money?2:1)
+ if((reward&&(claim||confirm||money))||(cheers&&(claim||reward||(confirm&&offer)))||(/reclame[rz]? maintenant|claim now/.test(plain)&&confirm&&offer)){
+ add('Un gain ou un cadeau est annoncé avec une incitation à agir. Vérifie le concours directement auprès de la marque.',2)
+ }else if(reward||claim&&offer)add('Une récompense ou une offre à réclamer est mentionnée. Vérifie son origine.')
+ else if(cheers&&plain.split(' ').length<=10)add('Félicitations isolées. Le contexte est insuffisant pour authentifier une offre.')
+ if(!hosts.size&&(lure||spam)&&risk)add('La destination d’un éventuel bouton est invisible. Ne clique pas pour la découvrir.',0)
  if(!hosts.size)add('Aucune adresse reconnue. Le domaine ne peut pas être vérifié.',expected||/https?:|www\.|…|\[\.\]/i.test(t)?1:0)
  return {risk,hosts:[...hosts],lines:[...notes]}
 }
@@ -120,10 +135,10 @@ $('edit').onclick=()=>{m.focus();m.scrollIntoView({block:'center'})}
 m.oninput=()=>{if(busy)stop();hide();statusLine.textContent=''}
 d.oninput=hide
 function show(data){
- const risk=data.risk
+ const partial=!!fromImage&&data.risk<2&&!data.hosts?.length;const risk=Math.max(data.risk,fromImage?1:0)
  box.style.setProperty('--tone',['#84dafa','#ffd078','#ff908c','#ddd'][risk])
- $('title').textContent=['Aucun signal évident','Vérification conseillée','Risque élevé · ne clique pas','Analyse impossible'][risk]
- $('advice').textContent=['Ce résultat ne garantit pas que le message est fiable. Vérifie l’expéditeur avant d’agir.','Avant de répondre, confirme la demande par un autre canal.','Ne paie rien et ne communique aucun code. Ouvre toi-même l’application officielle ou appelle un numéro connu.','Corrige la saisie ou essaie un extrait plus court.'][risk]
+ $('title').textContent=partial?'Capture incomplète · prudence':['Origine non vérifiée','Vérification conseillée','Risque élevé · ne clique pas','Analyse impossible'][risk]
+ $('advice').textContent=partial?'La capture ne révèle pas la destination des boutons. Vérifie directement dans l’application officielle.':['Ce résultat ne garantit pas que le message est fiable. Vérifie l’expéditeur avant d’agir.','Avant de répondre, confirme la demande par un autre canal.','Ne paie rien et ne communique aucun code. Ouvre toi-même l’application officielle ou appelle un numéro connu.','Corrige la saisie ou essaie un extrait plus court.'][risk]
  function put(id,tag,items){$(id).replaceChildren(...items.map(s=>{let e=document.createElement(tag);e.textContent=s;return e}))}
  put('hosts','code',(data.hosts||[]).map(h=>'Domaine repéré · '+h))
  put('reasons','li',data.lines)
@@ -176,8 +191,8 @@ document.addEventListener('keydown',e=>{
 $('demo').onclick=()=>{reset();m.value='Urgent ! Votre colis est bloqué. Payez 1,99 € sur https://bpost.be.suivi.example/';d.value='bpost.be';$('advanced').open=true;analyze()}
 $('sample').onclick=()=>{
  let c=document.createElement('canvas');c.width=1040;c.height=340;let x=c.getContext('2d')
- x.fillStyle='white';x.fillRect(0,0,c.width,c.height);x.fillStyle='#102135';x.font='bold 43px Arial'
- x.fillText('Urgent ! Votre colis est bloqué.',44,85);x.font='40px Arial';x.fillText('Frais de livraison : 1,99 €',44,175);x.fillText('https://bpost.be.suivi.example/',44,265)
+ x.fillStyle='#111';x.fillRect(0,0,c.width,c.height);x.fillStyle='white';x.font='bold 44px Arial'
+ x.fillText('Félicitations !',44,75);x.font='39px Arial';x.fillText('Votre récompense a été validée.',44,145);x.fillText('Confirmez votre demande.',44,210);x.fillText('Réclamez maintenant',44,290)
  imageFile(c)
 }
 function reader(){
@@ -230,7 +245,13 @@ async function imageFile(f){
  const c=$('preview');c.width=Math.max(1,Math.round(w*scale));c.height=Math.max(1,Math.round(h*scale))
  const x=c.getContext('2d',{willReadFrequently:true});x.fillStyle='white';x.fillRect(0,0,c.width,c.height);x.drawImage(img,0,0,c.width,c.height);img.close?.();$('box').hidden=false
  const pixels=x.getImageData(0,0,c.width,c.height)
- const raw=await (await new Promise(resolve=>c.toBlob(resolve,'image/png'))).arrayBuffer()
+ 
+ const paper=document.createElement('canvas');paper.width=c.width;paper.height=c.height
+ const ink=paper.getContext('2d');let dark=0
+ for(let k=0;k<pixels.data.length;k+=64)if(pixels.data[k]+pixels.data[k+1]+pixels.data[k+2]<345)dark++
+ if(dark>pixels.data.length/64*0.56)ink.filter='grayscale(1) invert(1) contrast(1.3)'
+ ink.drawImage(c,0,0)
+ const raw=await (await new Promise(resolve=>paper.toBlob(resolve,'image/png'))).arrayBuffer()
  if(id!==task)return
  info('Lecture du QR et du texte sur cet appareil. Le premier chargement peut prendre une minute.')
  frame=document.createElement('iframe');frame.setAttribute('sandbox','allow-scripts');frame.hidden=true
